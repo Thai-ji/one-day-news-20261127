@@ -52,27 +52,32 @@ TILES = [
 ]
 # (region, place, text, source, tag, field, lat, lon)
 MORE = [
- ("EUROPE", "Belgrade", "Students back chemist Saičić", "AP", "OFFICIAL", "POLITICS", 44.8, 20.46),
+ ("EUROPE", "Belgrade", "Students back a chemist", "AP", "OFFICIAL", "POLITICS", 44.8, 20.46),
+ ("EUROPE", "London", "IISS: sabotage up 16%", "Reuters", "REPORTED", "DEFENCE", 51.5, -0.12),
  ("EUROPE", "Madrid", "Sánchez closes campaign", "Reuters", "CONFIRMED", "POLITICS", 40.4, -3.7),
  ("MIDDLE EAST", "Taiz", "Houthis say strike killed 11", "AP", "CLAIM", "CONFLICT", 13.58, 44.02),
  ("MIDDLE EAST", "Hormuz", "IRGC: tanker hit mine", "IRNA", "CLAIM", "SECURITY", 26.6, 56.3),
- ("AFRICA", "Darfur", "RSF raids kill 14, monitor says", "Anadolu", "REPORTED", "CONFLICT", 11.5, 26.1),
+ ("MIDDLE EAST", "Tehran", "Vows to break US blockade", "Reuters", "REPORTED", "DIPLOMACY", 35.7, 51.4),
+ ("AFRICA", "Darfur", "RSF raids kill 14: monitor", "Anadolu", "REPORTED", "CONFLICT", 11.5, 26.1),
  ("AFRICA", "Niger", "13 soldiers killed in attack", "Reuters", "OFFICIAL", "SECURITY", 14.9, 3.4),
  ("AFRICA", "Nigeria", "Gunmen kill 17 in village", "Police", "OFFICIAL", "CRIME", 9.9, 8.9),
- ("AFRICA", "Uganda", "Troops to leave DRC's Lubero", "Army", "OFFICIAL", "DEFENCE", 0.3, 32.6),
- ("EAST ASIA", "Seoul", "6 N. Korean fishermen sent home", "Yonhap", "OFFICIAL", "DIPLOMACY", 37.55, 126.98),
- ("EAST ASIA", "Tokyo", "Core CPI 2.9%, 16-month high", "Stats Bureau", "OFFICIAL", "ECONOMY", 35.7, 139.7),
+ ("AFRICA", "Uganda", "Troops to quit DRC's Lubero", "Army", "OFFICIAL", "DEFENCE", 0.3, 32.6),
+ ("EAST ASIA", "Seoul", "6 N. Koreans sent home", "Yonhap", "OFFICIAL", "DIPLOMACY", 37.55, 126.98),
+ ("EAST ASIA", "Tokyo", "Core CPI 2.9%, 16-mo high", "Stats Bureau", "OFFICIAL", "ECONOMY", 35.7, 139.7),
+ ("EAST ASIA", "Seoul", "Kospi +4.34% to 4,915", "RTHK", "CONFIRMED", "MARKETS", 37.55, 126.98),
  ("OCEANIA", "Melbourne", "Roos win AFLW 3-peat", "AFL", "OFFICIAL", "SPORT", -37.8, 144.96),
- ("SOUTH ASIA", "Delhi", "US trade deal 'close': Goyal", "Reuters", "REPORTED", "TRADE", 28.6, 77.2),
- ("SOUTH ASIA", "Islamabad", "Saudi-Turkish defence talks", "AP", "REPORTED", "DEFENCE", 33.7, 73.05),
- ("N. AMERICA", "US", "Black Friday online sales $9.7bn", "Adobe", "REPORTED", "RETAIL", 39.0, -98.0),
- ("LATIN AMERICA", "São Paulo", "Real +1.83% on finance pick", "Reuters", "CONFIRMED", "MARKETS", -23.55, -46.63),
+ ("SOUTH ASIA", "Delhi", "US trade deal 'close'", "Reuters", "REPORTED", "TRADE", 28.6, 77.2),
+ ("SOUTH ASIA", "Islamabad", "Saudi-Turkish pact talks", "AP", "REPORTED", "DEFENCE", 33.7, 73.05),
+ ("N. AMERICA", "US", "Black Friday online $9.7bn", "Adobe", "REPORTED", "RETAIL", 39.0, -98.0),
+ ("LATIN AMERICA", "São Paulo", "Real +1.83%, stocks up", "Reuters", "CONFIRMED", "MARKETS", -23.55, -46.63),
+ ("LATIN AMERICA", "Rio", "Jobless rate at record low", "IBGE", "OFFICIAL", "JOBS", -22.9, -43.2),
+ ("LATIN AMERICA", "Mexico", "Protests US DEA tip line", "AP", "OFFICIAL", "DIPLOMACY", 19.43, -99.13),
  ("LATIN AMERICA", "Suriname", "First offshore gas, $1.6bn", "World Oil", "OFFICIAL", "ENERGY", 5.85, -55.2),
- ("LATIN AMERICA", "Piura", "El Niño floods hit 2,000 families", "AFP", "OFFICIAL", "WEATHER", -5.2, -80.6),
- ("GLOBAL", "Pacific", "Growing mantle plume imaged", "Nature Geosci.", "OFFICIAL", "SCIENCE", -30.0, -120.0),
- ("EUROPE", "Valencia", "Márquez to retire from MotoGP", "MotoGP", "OFFICIAL", "SPORT", 39.47, -0.38),
- ("AFRICA", "Kampala", "Africa's first mRNA Ebola trial", "UVRI", "OFFICIAL", "HEALTH", 0.31, 32.58),
- ("GLOBAL", "Geneva", "WHO urges faster Ebola trials", "WHO", "OFFICIAL", "HEALTH", 46.2, 6.15),
+ ("LATIN AMERICA", "Piura", "Floods hit 2,000 families", "AFP", "OFFICIAL", "WEATHER", -5.2, -80.6),
+ ("GLOBAL", "Pacific", "Growing mantle plume seen", "Nature Geosci.", "OFFICIAL", "SCIENCE", -30.0, -120.0),
+ ("EUROPE", "Valencia", "Márquez to quit MotoGP", "MotoGP", "OFFICIAL", "SPORT", 39.47, -0.38),
+ ("AFRICA", "Kampala", "mRNA Ebola trial, a first", "UVRI", "OFFICIAL", "HEALTH", 0.31, 32.58),
+ ("GLOBAL", "Geneva", "WHO: speed Ebola trials", "WHO", "OFFICIAL", "HEALTH", 46.2, 6.15),
 ]
 _ro = list(REG); MORE.sort(key=lambda m: _ro.index(m[0]))
 ALL = HERO + TILES
@@ -143,8 +148,16 @@ for i, (hh, lab) in enumerate(TL):
     d.text((lx_, y + 6), lab, font=F("sansM", 12.5), fill="white")
     if lx_ + tw(lab, F("sansM", 12.5)) + 12 > x0 + (i + 1) * seg: WARN.append(("TL", lab))
 
+# numbers strip
+y = 156
+d.rectangle((M, y, W - M, y + 22), fill="#e9e1d2")
+NUMS = [("16", "hunger hotspots"), ("+3.73%", "Shanghai index"), ("65/130", "NZ bloc seats"), ("155", "drones at Ukraine"), ("−0.2%", "France Q3 GDP"), ("114.81", "skating record")]
+seg = (W - 2 * M) / len(NUMS)
+for i, (nn, lab) in enumerate(NUMS):
+    xx = M + 10 + i * seg; fN = F("serifB", 16)
+    d.text((xx, y + 1), nn, font=fN, fill=RED); d.text((xx + tw(nn, fN) + 6, y + 4), lab, font=F("sansSB", 12), fill=INK)
 # ---------------- hero row
-y0 = 158; gap = 8; NW = 0; cw = (W - 2 * M - 2 * gap) / 3; IH = 84; HB = 398
+y0 = 184; gap = 8; NW = 0; cw = (W - 2 * M - 2 * gap) / 3; IH = 66; HB = 406
 for i, (r, place, field, head, body, why, tg, la, lo, im, ov, src) in enumerate(HERO):
     x = int(M + i * (cw + gap)); w = int(cw)
     d.rectangle((x, y0, x + w, HB), fill=CARD, outline=RULE)
@@ -168,7 +181,7 @@ for i, (r, place, field, head, body, why, tg, la, lo, im, ov, src) in enumerate(
     d.text((x + 8, HB - 18), src, font=F("sansM", 12), fill=GREY)
 
 # ---------------- tiles 5 x 2
-y1 = 406; cw5 = (W - 2 * M - 4 * gap) / 5; IH2 = 70; TH = 174
+y1 = 414; cw5 = (W - 2 * M - 4 * gap) / 5; IH2 = 56; TH = 163
 for k, (r, place, field, head, body, tg, la, lo, im, ov, src) in enumerate(TILES):
     n = len(HERO) + k + 1; col, row = k % 5, k // 5
     x = int(M + col * (cw5 + gap)); y = y1 + row * (TH + 8); w = int(cw5)
@@ -191,25 +204,40 @@ for k, (r, place, field, head, body, tg, la, lo, im, ov, src) in enumerate(TILES
 # ---------------- list + map
 yL = y1 + 2 * TH + 8 + 8
 d.line((M, yL, W - M, yL), fill=INK, width=2)
-d.text((M, yL + 6), f"ALSO ON FRIDAY 27 NOVEMBER: {len(MORE)} MORE STORIES", font=F("sansB", 13.5), fill=INK)
-colw = (W - 2 * M - 2 * 14) / 3; per = (len(MORE) + 2) // 3; LH = 18
+d.text((M, yL + 6), f"ALSO ON FRIDAY 27 NOVEMBER: {len(MORE)} MORE STORIES, EACH WITH ITS SOURCE STATUS", font=F("sansB", 13), fill=INK)
+MW = 214; MX = W - M - MW
+colw = (MX - 12 - M - 2 * 10) / 3; per = (len(MORE) + 2) // 3; LH = 15.7
+TL1 = {"OFFICIAL": "O", "CONFIRMED": "C", "REPORTED": "R", "CLAIM": "!"}
 for i, (r, place, txt, src, tg, field, la, lo) in enumerate(MORE):
-    c, rr = i // per, i % per; x = M + c * (colw + 14); y = yL + 26 + rr * LH
+    c, rr = i // per, i % per; x = M + c * (colw + 10); y = yL + 26 + rr * LH
     n = str(len(ALL) + i + 1)
-    d.rounded_rectangle((x, y + 1, x + 21, y + 16), radius=3, fill=REG[r])
-    fn = F("sansB", 10.5); d.text((x + 10.5 - tw(n, fn) / 2, y + 2.5), n, font=fn, fill="white")
-    px = x + 26; fp = N(True, 17); d.text((px, y), place, font=fp, fill=INK); px += tw(place, fp) + 6
-    ft = N(False, 17); room = x + colw - px
-    t_ = txt; mk = 46 if tg == "CLAIM" else 0
-    if tw(t_, ft) + mk > room: WARN.append(("LIST", txt, int(tw(t_, ft) + mk - room)))
-    d.text((px, y), t_, font=ft, fill="#24242a")
-    if tg == "CLAIM": tag("CLAIM", x + colw, y + 1, size=9.5)
+    d.rounded_rectangle((x, y + 1, x + 19, y + 15), radius=3, fill=REG[r])
+    fn = F("sansB", 10); d.text((x + 9.5 - tw(n, fn) / 2, y + 2), n, font=fn, fill="white")
+    px = x + 23; fp = N(True, 15.5); d.text((px, y), place, font=fp, fill=INK); px += tw(place, fp) + 5
+    ft = N(False, 15.5); room = x + colw - 18 - px
+    if tw(txt, ft) > room: WARN.append(("LIST", txt, int(tw(txt, ft) - room)))
+    d.text((px, y), txt, font=ft, fill="#24242a")
+    d.rounded_rectangle((x + colw - 14, y + 2, x + colw, y + 15), radius=3, fill=TAG[tg])
+    fl = F("sansB", 9.5); L = TL1[tg]; d.text((x + colw - 7 - tw(L, fl) / 2, y + 2.5), L, font=fl, fill="white")
 yS = yL + 26 + per * LH + 2
-MY = yS; MH = 0
+MY = yL + 6; MH = yS - MY - 2
+d.rectangle((MX, MY, MX + MW, MY + MH), fill="#dde6ee")
+def proj(la, lo): la = max(-50, min(72, la)); return MX + (lo + 170) / 360 * MW, MY + (72 - la) / 122 * MH
+for ft_ in json.load(open("land.geojson"))["features"]:
+    g = ft_["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+    for p in polys:
+        pts = [proj(la, lo if lo > -170 else lo + 360) for lo, la in p[0]]
+        if len(pts) > 2: d.polygon(pts, fill="#cfc6b3")
+for m in MORE:
+    xx, yy = proj(m[6], m[7]); d.ellipse((xx - 2.3, yy - 2.3, xx + 2.3, yy + 2.3), fill=REG[m[0]], outline="white")
+for n_, s_ in enumerate(ALL, 1):
+    la, lo = (s_[7], s_[8]) if len(s_) == 12 else (s_[6], s_[7])
+    xx, yy = proj(la, lo); badge(xx, yy, n_, REG[s_[0]], 6)
+d.text((MX + 3, MY + MH - 12), "WHERE: pins = numbered stories", font=F("sansB", 9), fill=GREY)
 
 # ---------------- date check
 y = yS + 4
-h = 52
+h = 50
 d.rounded_rectangle((M, y, W - M, y + h), radius=4, fill="#fbf1ec", outline=RED, width=2)
 d.rectangle((M, y, M + 78, y + h), fill=RED)
 d.text((M + 14, y + 13), "DATE", font=F("sansX", 15), fill="white"); d.text((M + 8, y + 31), "CHECK", font=F("sansX", 15), fill="white")
@@ -223,14 +251,14 @@ def dline(yy, label, items, col=RED):
     if x > W - M - 6: WARN.append(("DATE", label, x))
 dline(y + 3, "Every story is dated Fri 27 Nov at source.", [("Background: Java mine flooded", "Mon 23"), ("DWP took sites down", "late Thu 26")], "#1f5f99")
 dline(y + 19, "Left out, earlier day:", [("US strike on Iran blockade runner", "Thu 26"), ("Kuwait drone strike", "Thu 26"), ("Zelenskyy BBC interview", "Thu 26")])
-dline(y + 35, "Left out, not yet:", [("Spain's general election", "Sun 29"), ("Serbia's presidential vote", "Sun 27 Dec"), ("Estonia border shut", "Tue 1 Dec")], "#7a6526")
+dline(y + 34, "Left out, not yet:", [("Spain's general election", "Sun 29"), ("Serbia's presidential vote", "Sun 27 Dec"), ("Estonia border shut", "Tue 1 Dec")], "#7a6526")
 
 # ---------------- footer
 yF = y + h + 6
 d.rectangle((0, yF, W, W), fill=NAVY)
 x = M; yy = yF + 6
 d.text((x, yy), "HOW SURE:", font=F("sansB", 11.5), fill=GOLD); x += tw("HOW SURE: ", F("sansB", 11.5)) + 4
-for k, desc in [("OFFICIAL", "the authority's own record"), ("CONFIRMED", "2+ independent outlets"), ("REPORTED", "one named outlet"), ("CLAIM", "one side's account, unverified")]:
+for k, desc in [("OFFICIAL", "(O) authority's own record"), ("CONFIRMED", "(C) 2+ outlets"), ("REPORTED", "(R) one named outlet"), ("CLAIM", "(!) one side's account, unverified")]:
     w_ = tag(k, x, yy - 1, size=9.5, right=False); x += w_ + 5
     d.text((x, yy), desc, font=F("sansM", 11.5), fill="#dfe5ef"); x += tw(desc, F("sansM", 11.5)) + 14
 yy += 17
