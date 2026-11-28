@@ -5,7 +5,7 @@
 
 Entry for make.fun bounty `news-image-20261127`: one 1024×1024 image summing up the world's news of Friday 27 November 2026.
 
-- 39 stories across 11 regions and 24 fields, each tagged OFFICIAL / CONFIRMED / REPORTED / CLAIM.
+- 34 stories across 11 regions and 23 fields, each tagged OFFICIAL / CONFIRMED / REPORTED / CLAIM.
 - Every story is dated Friday 27 November 2026 at its source. A date check names background events from earlier days, stories left out because they happened before Friday (e.g. the US strike on an Iran blockade runner, Thu 26), and events not yet happened.
 - A UTC timeline of the day; 13 drawn scenes (illustrations, not photographs).
 

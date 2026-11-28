@@ -1,7 +1,4 @@
-"""Front page of Friday 27 November 2026 (1024x1024), v2.
-
-Run from anywhere: python src/compose.py ../entry.png (path relative to assets/).
-Needs Pillow, the OFL fonts in assets/fonts and URW Nimbus Sans Narrow (urw-base35)."""
+"""Front page of Friday 27 November 2026 (1024x1024), version 2."""
 import json, os, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets"))
 from PIL import Image, ImageDraw, ImageFont
@@ -56,25 +53,20 @@ TILES = [
 # (region, place, text, source, tag, field, lat, lon)
 MORE = [
  ("EUROPE", "Belgrade", "Students back chemist Saičić", "AP", "OFFICIAL", "POLITICS", 44.8, 20.46),
- ("EUROPE", "London", "IISS: sabotage in Europe +16%", "Reuters", "REPORTED", "DEFENCE", 51.5, -0.12),
  ("EUROPE", "Madrid", "Sánchez closes campaign", "Reuters", "CONFIRMED", "POLITICS", 40.4, -3.7),
  ("MIDDLE EAST", "Taiz", "Houthis say strike killed 11", "AP", "CLAIM", "CONFLICT", 13.58, 44.02),
  ("MIDDLE EAST", "Hormuz", "IRGC: tanker hit mine", "IRNA", "CLAIM", "SECURITY", 26.6, 56.3),
- ("MIDDLE EAST", "Tehran", "Vows to break US blockade", "Reuters", "REPORTED", "DIPLOMACY", 35.7, 51.4),
  ("AFRICA", "Darfur", "RSF raids kill 14, monitor says", "Anadolu", "REPORTED", "CONFLICT", 11.5, 26.1),
  ("AFRICA", "Niger", "13 soldiers killed in attack", "Reuters", "OFFICIAL", "SECURITY", 14.9, 3.4),
  ("AFRICA", "Nigeria", "Gunmen kill 17 in village", "Police", "OFFICIAL", "CRIME", 9.9, 8.9),
  ("AFRICA", "Uganda", "Troops to leave DRC's Lubero", "Army", "OFFICIAL", "DEFENCE", 0.3, 32.6),
  ("EAST ASIA", "Seoul", "6 N. Korean fishermen sent home", "Yonhap", "OFFICIAL", "DIPLOMACY", 37.55, 126.98),
  ("EAST ASIA", "Tokyo", "Core CPI 2.9%, 16-month high", "Stats Bureau", "OFFICIAL", "ECONOMY", 35.7, 139.7),
- ("EAST ASIA", "Seoul", "Kospi +4.34% to 4,915", "RTHK", "CONFIRMED", "MARKETS", 37.55, 126.98),
  ("OCEANIA", "Melbourne", "Roos win AFLW 3-peat", "AFL", "OFFICIAL", "SPORT", -37.8, 144.96),
  ("SOUTH ASIA", "Delhi", "US trade deal 'close': Goyal", "Reuters", "REPORTED", "TRADE", 28.6, 77.2),
  ("SOUTH ASIA", "Islamabad", "Saudi-Turkish defence talks", "AP", "REPORTED", "DEFENCE", 33.7, 73.05),
  ("N. AMERICA", "US", "Black Friday online sales $9.7bn", "Adobe", "REPORTED", "RETAIL", 39.0, -98.0),
  ("LATIN AMERICA", "São Paulo", "Real +1.83% on finance pick", "Reuters", "CONFIRMED", "MARKETS", -23.55, -46.63),
- ("LATIN AMERICA", "Rio", "Jobless rate at record low", "IBGE", "OFFICIAL", "JOBS", -22.9, -43.2),
- ("LATIN AMERICA", "Mexico", "Protests US DEA tip line", "AP", "OFFICIAL", "DIPLOMACY", 19.43, -99.13),
  ("LATIN AMERICA", "Suriname", "First offshore gas, $1.6bn", "World Oil", "OFFICIAL", "ENERGY", 5.85, -55.2),
  ("LATIN AMERICA", "Piura", "El Niño floods hit 2,000 families", "AFP", "OFFICIAL", "WEATHER", -5.2, -80.6),
  ("GLOBAL", "Pacific", "Growing mantle plume imaged", "Nature Geosci.", "OFFICIAL", "SCIENCE", -30.0, -120.0),
@@ -127,17 +119,17 @@ d.text((W - M - tw(rt, F("sansB", 12)), 4), rt, font=F("sansB", 12), fill=GOLD)
 t = "Friday 27 November 2026"; f = F("serifB", 62)
 bb = d.textbbox((0, 0), t, font=f); d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], 30 - bb[1]), t, font=f, fill=INK)
 deck = "UN warns of hunger in 16 hotspots · Chinese shares soar · NZ coalition a seat short · France in recession"
-f = F("serifSB", 16); d.text(((W - tw(deck, f)) / 2, 100), deck, font=f, fill=RED)
+
 
 # region chips
 f = F("sansB", 11.5); chips = [(k, counts[k]) for k in REG if counts[k]]
 widths = [tw(f"{k} {n}", f) + 16 for k, n in chips]; tot = sum(widths) + 5 * (len(chips) - 1)
-x = (W - tot) / 2; y = 124
+x = (W - tot) / 2; y = 102
 for (k, n), w in zip(chips, widths):
     d.rounded_rectangle((x, y, x + w, y + 18), radius=9, fill=REG[k]); d.text((x + 8, y + 2.5), f"{k} {n}", font=f, fill="white"); x += w + 5
 
 # UTC strip
-y = 148
+y = 126
 d.rectangle((M, y, W - M, y + 26), fill=NAVY)
 d.text((M + 10, y + 6), "FRIDAY IN UTC", font=F("sansB", 12.5), fill=GOLD)
 TL = [("01:00", "NZ final count"), ("07:00", "Shanghai close"), ("07:45", "France GDP"),
@@ -152,7 +144,7 @@ for i, (hh, lab) in enumerate(TL):
     if lx_ + tw(lab, F("sansM", 12.5)) + 12 > x0 + (i + 1) * seg: WARN.append(("TL", lab))
 
 # ---------------- hero row
-y0 = 180; gap = 8; NW = 0; cw = (W - 2 * M - 2 * gap) / 3; IH = 72; HB = 408
+y0 = 158; gap = 8; NW = 0; cw = (W - 2 * M - 2 * gap) / 3; IH = 84; HB = 398
 for i, (r, place, field, head, body, why, tg, la, lo, im, ov, src) in enumerate(HERO):
     x = int(M + i * (cw + gap)); w = int(cw)
     d.rectangle((x, y0, x + w, HB), fill=CARD, outline=RULE)
@@ -176,7 +168,7 @@ for i, (r, place, field, head, body, why, tg, la, lo, im, ov, src) in enumerate(
     d.text((x + 8, HB - 18), src, font=F("sansM", 12), fill=GREY)
 
 # ---------------- tiles 5 x 2
-y1 = 416; cw5 = (W - 2 * M - 4 * gap) / 5; IH2 = 46; TH = 150
+y1 = 406; cw5 = (W - 2 * M - 4 * gap) / 5; IH2 = 70; TH = 174
 for k, (r, place, field, head, body, tg, la, lo, im, ov, src) in enumerate(TILES):
     n = len(HERO) + k + 1; col, row = k % 5, k // 5
     x = int(M + col * (cw5 + gap)); y = y1 + row * (TH + 8); w = int(cw5)
