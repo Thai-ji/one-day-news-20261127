@@ -1,81 +1,99 @@
-"""Front page of Friday 27 November 2026 (1024x1024)."""
-import json, os
+"""Front page of Friday 27 November 2026 (1024x1024), v2.
+
+Run from anywhere: python src/compose.py ../entry.png (path relative to assets/).
+Needs Pillow, the OFL fonts in assets/fonts and URW Nimbus Sans Narrow (urw-base35)."""
+import json, os, sys
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets"))
 from PIL import Image, ImageDraw, ImageFont
 
-U = "/usr/share/fonts/opentype/urw-base35/"
-def F(n, s): return ImageFont.truetype(U + n + ".otf", s)
-HEAD = lambda s: F("C059-Bold", s)
-SERIF = lambda s: F("C059-Roman", s)
-SERIF_I = lambda s: F("C059-Italic", s)
-NB = lambda s: F("NimbusSansNarrow-Bold", s)
-NR = lambda s: F("NimbusSansNarrow-Regular", s)
-SB = lambda s: F("NimbusSans-Bold", s)
+FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts") if not os.path.exists("fonts") else "fonts"
+def _f(name, size, var):
+    f = ImageFont.truetype(os.path.join(FD, name), size); f.set_variation_by_name(var); return f
+_cache = {}
+URW = "/usr/share/fonts/opentype/urw-base35/"
+def N(bold, size): return ImageFont.truetype(URW + ("NimbusSansNarrow-Bold" if bold else "NimbusSansNarrow-Regular") + ".otf", size)
+def F(kind, size):
+    k = (kind, size)
+    if k not in _cache:
+        n, v = {"serifB": ("SourceSerif4.ttf", "Bold"), "serifSB": ("SourceSerif4.ttf", "SemiBold"),
+                "serifR": ("SourceSerif4.ttf", "Regular"), "sansB": ("Inter.ttf", "Bold"),
+                "sansSB": ("Inter.ttf", "SemiBold"), "sansM": ("Inter.ttf", "Medium"),
+                "sansR": ("Inter.ttf", "Regular"), "sansX": ("Inter.ttf", "ExtraBold")}[kind]
+        _cache[k] = _f(n, size, v)
+    return _cache[k]
 
 W = 1024; M = 10
-CREAM, INK, NAVY, RED, GREY, RULE, CARD = "#f5f0e6", "#17171c", "#14213d", "#b3261e", "#55555c", "#cfc4b1", "#fffdf8"
-REG = {"EUROPE": "#2b5c8a", "MIDDLE EAST": "#b3261e", "AFRICA": "#c0761c", "SOUTH ASIA": "#9c3f6c",
-       "EAST ASIA": "#2f7d6d", "OCEANIA": "#1f8aa6", "N. AMERICA": "#6a4c9c", "LATIN AMERICA": "#4f7d23", "WORLD": "#5b5b5b"}
-ORDER = list(REG)
-TAG = {"OFFICIAL": "#2b5c8a", "CONFIRMED": "#2f7d4f", "REPORTED": "#7a6a2e", "CLAIM": "#b06a12"}
+BG, INK, NAVY, RED, GREY, RULE, CARD, GOLD = "#f6f2ea", "#141418", "#13203b", "#b3261e", "#5b5b63", "#d6ccbb", "#ffffff", "#f2c14e"
+REG = {"EUROPE": "#2a5d8f", "UKRAINE WAR": "#4a5fc1", "MIDDLE EAST": "#b3261e", "AFRICA": "#b8701a",
+       "SOUTH ASIA": "#a23b72", "EAST ASIA": "#c2410c", "SE ASIA": "#0f8a7a", "OCEANIA": "#1b7fa6",
+       "N. AMERICA": "#6b46a8", "LATIN AMERICA": "#4d7c1f", "GLOBAL": "#4b5563"}
+TAG = {"OFFICIAL": "#1f5f99", "CONFIRMED": "#2e7d4f", "REPORTED": "#7a6526", "CLAIM": "#c2410c"}
 
+# (region, place, field, headline, body, why, tag, lat, lon, img, overlay, sources)
 HERO = [
- ("OCEANIA", "WELLINGTON", "NZ coalition falls one seat short in final count",
-  "Special votes leave National, ACT and NZ First on 65 of 130 seats; the new Opportunity Party now holds the balance. Electoral Commission, Reuters",
-  "OFFICIAL", -41.3, 174.8, "h_nz.png", "65 OF 130 SEATS"),
- ("MIDDLE EAST", "GULF OF OMAN", "US jet disables ship running Iran blockade",
-  "CENTCOM says the Pacific Archer, out of Bandar Abbas, was hit at the stern; crew unharmed. Iran's Guards claim a tanker hit their mine. AP, Reuters",
-  "OFFICIAL", 25.0, 57.5, "h_blockade.png", "6TH SHIP SINCE JULY"),
- ("EAST ASIA", "SHANGHAI", "China stocks have best day in two years",
-  "Beijing pledges 'national team' buying; chip index +17.6%, a record, and the Shanghai Composite +3.7% to 3,606. Xinhua, Reuters",
-  "OFFICIAL", 31.2, 121.5, "h_china.png", "CHIP STOCKS +17.6%"),
+ ("GLOBAL", "ROME", "HUNGER", "UN: hunger to worsen in 16 hotspots",
+  "FAO and WFP see a risk of famine in parts of Sudan and South Sudan.",
+  "list was 13 in June", "OFFICIAL", 41.9, 12.5, "t_hunger.png", "16 HOTSPOTS", "FAO · WFP · Reuters"),
+ ("EAST ASIA", "SHANGHAI", "MARKETS", "Chinese shares soar on a state pledge",
+  "Shanghai Composite +3.73% to 3,606.49; the chip-stock index leaps 17.6%.",
+  "state funds to buy", "CONFIRMED", 31.2, 121.5, "h_china.png", "+3.73% IN A DAY", "Xinhua · Reuters · CNBC"),
+ ("OCEANIA", "WELLINGTON", "ELECTION", "Final count leaves NZ coalition a seat short",
+  "National, ACT and NZ First hold 65 of 130 seats; 66 are needed.",
+  "bloc lacks a majority", "OFFICIAL", -41.3, 174.8, "h_nz.png", "65 OF 130 SEATS", "Electoral Commission · RNZ"),
 ]
 TILES = [
- ("EUROPE", "UKRAINE", "Russia fires 155 drones overnight", "110 downed, but hits at 27 sites. Ukraine Air Force", "OFFICIAL", 49.0, 31.5, "t_drones.png", "155 DRONES"),
- ("N. AMERICA", "OTTAWA", "Canada's top court upholds Bill 21", "Quebec ban on religious symbols for public staff stands. CBC, AP", "OFFICIAL", 45.4, -75.7, "t_bill21.png", "UPHELD"),
- ("AFRICA", "MOMBASA", "Cult leader guilty over 123 deaths", "Paul Mackenzie and 29 others convicted of manslaughter. BBC", "OFFICIAL", -4.05, 39.67, "t_kenya.png", "123 COUNTS"),
- ("N. AMERICA", "NEW YORK", "Wall St's best week since April 2025", "S&P 500 +1.6% to 7,297.49; +5.6% on the week. AP", "OFFICIAL", 40.7, -74.0, "t_wallst.png", "+5.6% WEEK"),
- ("WORLD", "20+ COUNTRIES", "Amazon staff strike on Black Friday", "Walkouts at 11 German sites, rallies in 23 Indian cities. UNI, AA", "CONFIRMED", 51.3, 12.4, "t_amazon.png", "STRIKE"),
- ("EUROPE", "BELGRADE", "Serbian students pick a chemist", "Prof. Radomir Saičić runs for president on 27 Dec. AP", "OFFICIAL", 44.8, 20.46, "t_serbia.png", "27 DEC VOTE"),
- ("EAST ASIA", "TOKYO", "Tokyo inflation hits 16-month high", "Core prices +2.9% as energy subsidies end. Reuters", "OFFICIAL", 35.7, 139.7, "t_tokyo.png", "2.9%"),
- ("MIDDLE EAST", "GAZA", "Israeli strikes kill seven in Gaza", "Hamas says a raid targeted its leader's son; he survived. AFP", "CONFIRMED", 31.5, 34.45, "t_gaza.png", "7 KILLED"),
- ("MIDDLE EAST", "TAIZ · YEMEN", "Houthis say air strike killed 11", "Blamed on Saudi jets; children among the dead, they say. AP", "CLAIM", 13.58, 44.02, "t_yemen.png", "11 DEAD"),
- ("AFRICA", "EAST DARFUR", "RSF raids kill 14, rights group says", "Villages burned over three days in Sudan. Anadolu", "REPORTED", 11.5, 26.1, "t_sudan.png", "14 KILLED"),
- ("EAST ASIA", "EAST SEA", "Seoul sends 6 North Koreans home", "One of seven rescued fishermen stays. Unification Ministry", "OFFICIAL", 38.6, 129.5, "t_korea.png", "6 HOME · 1 STAYS"),
- ("OCEANIA", "MELBOURNE", "AFLW: Kangaroos win a three-peat", "North Melbourne beat Melbourne 44-18 in the rain. AFL", "OFFICIAL", -37.8, 144.96, "t_aflw.png", "44-18"),
+ ("UKRAINE WAR", "KYIV", "WAR", "Russia fires 155 drones at Ukraine", "Air force: 110 downed, but hits landed at 27 sites.", "OFFICIAL", 50.45, 30.5, "t_drones.png", "155 DRONES", "Ukrainian Air Force"),
+ ("EUROPE", "PARIS", "ECONOMY", "France slides into technical recession", "INSEE revises Q3 GDP down to −0.2%.", "OFFICIAL", 48.86, 2.35, "t_france.png", "Q3 −0.2%", "INSEE · Reuters"),
+ ("EUROPE", "LONDON", "CYBER", "UK benefit sites shut by cyber incident", "Pension and benefit sites down; payments still go out.", "OFFICIAL", 51.5, -0.12, "t_dwp.png", "OFFLINE", "GOV.UK · BBC"),
+ ("AFRICA", "MOMBASA", "JUSTICE", "Kenyan cult leader guilty over 123 deaths", "Paul Mackenzie and 29 others convicted.", "OFFICIAL", -4.05, 39.67, "t_kenya.png", "GUILTY", "BBC · Reuters"),
+ ("N. AMERICA", "OTTAWA", "LAW", "Canada's top court largely upholds Bill 21", "Quebec's ban on religious symbols at work stays.", "OFFICIAL", 45.4, -75.7, "t_bill21.png", "UPHELD", "Supreme Court · CBC"),
+ ("N. AMERICA", "NYC", "MARKETS", "Wall St ends its best week since April 2025", "S&P 500 +1.6% to 7,297.49; +5.6% on the week.", "CONFIRMED", 40.7, -74.0, "t_wallst.png", "+5.6% WEEK", "AP · CNBC"),
+ ("SE ASIA", "WEST JAVA", "DISASTER", "Indonesia ends search for 14 trapped miners", "Shafts too unstable, rescuers say; 13 miners found dead.", "OFFICIAL", -6.65, 106.55, "t_bogor.png", "14 MISSING", "Basarnas · AFP"),
+ ("EAST ASIA", "TOKYO", "SPORT", "Malinin skates to a world record", "NHK Trophy short program beats Chen's 113.97.", "OFFICIAL", 35.65, 139.55, "t_malinin.png", "114.81", "ISU · AP"),
+ ("MIDDLE EAST", "GAZA", "CONFLICT", "Israeli strikes kill at least 7 in Gaza", "Civil defence count; WAFA says 8 killed.", "REPORTED", 31.5, 34.45, "t_gaza.png", "7+ KILLED", "AFP · Al Jazeera"),
+ ("GLOBAL", "GLOBAL", "LABOUR", "Amazon workers strike on Black Friday", "Walkouts in Germany; rallies in 23 Indian cities.", "CONFIRMED", 51.3, 12.4, "t_amazon.png", "STRIKE", "ver.di · UNI · Anadolu"),
 ]
+# (region, place, text, source, tag, field, lat, lon)
 MORE = [
- ("EUROPE", "Kyiv", "Zelenskyy likens Trump-Putin 'friendship' to Hitler", 50.45, 30.5),
- ("EUROPE", "Tallinn", "Estonia to shut all Russia road crossings 1 Dec", 59.4, 24.75),
- ("EUROPE", "London", "IISS: Russian sabotage in Europe up 16% in a year", 51.5, -0.12),
- ("EUROPE", "Madrid", "Sánchez closes campaign before Sunday's vote", 40.4, -3.7),
- ("EUROPE", "Berlin", "Bundestag passes €556bn budget for 2027", 52.5, 13.4),
- ("EUROPE", "London", "Benefits department pulls services after cyber incident", 51.5, -0.12),
- ("EUROPE", "Paris", "Warrant for German boat maker over Channel deaths", 48.86, 2.35),
- ("MIDDLE EAST", "Tehran", "Khamenei aide vows to break the US blockade", 35.7, 51.4),
- ("WORLD", "Oil", "Brent $95.44, first weekly gain in November", 51.5, 0.0),
- ("MIDDLE EAST", "Lusail", "Antonelli fastest in Qatar GP practice", 25.5, 51.45),
- ("EAST ASIA", "Seoul", "Kospi jumps 4.3% to 4,915", 37.55, 126.98),
- ("EAST ASIA", "Tokyo", "Nikkei rises 2.1% to 58,711", 35.7, 139.7),
- ("SOUTH ASIA", "Mumbai", "Goyal: US trade deal 'close to culmination'", 19.08, 72.88),
- ("SOUTH ASIA", "Islamabad", "Saudi, Turkish officials in defence-pact talks", 33.7, 73.05),
- ("AFRICA", "Niamey", "13 soldiers killed; Islamic State claims attack", 13.5, 2.1),
- ("AFRICA", "Plateau", "Gunmen kill 17 in Nigerian village, police say", 9.9, 8.9),
- ("AFRICA", "Kampala", "Uganda to pull troops out of DR Congo's Lubero", 0.3, 32.6),
- ("AFRICA", "Tigray", "Ethiopian army takes village near Badme: ACLED", 14.6, 37.8),
- ("WORLD", "Geneva", "WHO urges faster Ebola vaccine trials", 46.2, 6.15),
- ("N. AMERICA", "US", "Black Friday online spend $9.7bn by 6:30pm ET", 39.0, -98.0),
- ("N. AMERICA", "Washington", "Trump defends his friendship with Putin", 38.9, -77.0),
- ("LATIN AMERICA", "São Paulo", "Real, stocks rally on Lula's finance pick", -23.55, -46.63),
- ("LATIN AMERICA", "Rio", "Brazil jobless rate at record low: IBGE", -22.9, -43.2),
- ("LATIN AMERICA", "Mexico City", "Sheinbaum protests DEA crime tip line", 19.43, -99.13),
- ("LATIN AMERICA", "Paramaribo", "Suriname backs its first offshore gas field", 5.85, -55.2),
+ ("EUROPE", "Belgrade", "Students back chemist Saičić", "AP", "OFFICIAL", "POLITICS", 44.8, 20.46),
+ ("EUROPE", "London", "IISS: sabotage in Europe +16%", "Reuters", "REPORTED", "DEFENCE", 51.5, -0.12),
+ ("EUROPE", "Madrid", "Sánchez closes campaign", "Reuters", "CONFIRMED", "POLITICS", 40.4, -3.7),
+ ("MIDDLE EAST", "Taiz", "Houthis say strike killed 11", "AP", "CLAIM", "CONFLICT", 13.58, 44.02),
+ ("MIDDLE EAST", "Hormuz", "IRGC: tanker hit mine", "IRNA", "CLAIM", "SECURITY", 26.6, 56.3),
+ ("MIDDLE EAST", "Tehran", "Vows to break US blockade", "Reuters", "REPORTED", "DIPLOMACY", 35.7, 51.4),
+ ("AFRICA", "Darfur", "RSF raids kill 14, monitor says", "Anadolu", "REPORTED", "CONFLICT", 11.5, 26.1),
+ ("AFRICA", "Niger", "13 soldiers killed in attack", "Reuters", "OFFICIAL", "SECURITY", 14.9, 3.4),
+ ("AFRICA", "Nigeria", "Gunmen kill 17 in village", "Police", "OFFICIAL", "CRIME", 9.9, 8.9),
+ ("AFRICA", "Uganda", "Troops to leave DRC's Lubero", "Army", "OFFICIAL", "DEFENCE", 0.3, 32.6),
+ ("EAST ASIA", "Seoul", "6 N. Korean fishermen sent home", "Yonhap", "OFFICIAL", "DIPLOMACY", 37.55, 126.98),
+ ("EAST ASIA", "Tokyo", "Core CPI 2.9%, 16-month high", "Stats Bureau", "OFFICIAL", "ECONOMY", 35.7, 139.7),
+ ("EAST ASIA", "Seoul", "Kospi +4.34% to 4,915", "RTHK", "CONFIRMED", "MARKETS", 37.55, 126.98),
+ ("OCEANIA", "Melbourne", "Roos win AFLW 3-peat", "AFL", "OFFICIAL", "SPORT", -37.8, 144.96),
+ ("SOUTH ASIA", "Delhi", "US trade deal 'close': Goyal", "Reuters", "REPORTED", "TRADE", 28.6, 77.2),
+ ("SOUTH ASIA", "Islamabad", "Saudi-Turkish defence talks", "AP", "REPORTED", "DEFENCE", 33.7, 73.05),
+ ("N. AMERICA", "US", "Black Friday online sales $9.7bn", "Adobe", "REPORTED", "RETAIL", 39.0, -98.0),
+ ("LATIN AMERICA", "São Paulo", "Real +1.83% on finance pick", "Reuters", "CONFIRMED", "MARKETS", -23.55, -46.63),
+ ("LATIN AMERICA", "Rio", "Jobless rate at record low", "IBGE", "OFFICIAL", "JOBS", -22.9, -43.2),
+ ("LATIN AMERICA", "Mexico", "Protests US DEA tip line", "AP", "OFFICIAL", "DIPLOMACY", 19.43, -99.13),
+ ("LATIN AMERICA", "Suriname", "First offshore gas, $1.6bn", "World Oil", "OFFICIAL", "ENERGY", 5.85, -55.2),
+ ("LATIN AMERICA", "Piura", "El Niño floods hit 2,000 families", "AFP", "OFFICIAL", "WEATHER", -5.2, -80.6),
+ ("GLOBAL", "Pacific", "Growing mantle plume imaged", "Nature Geosci.", "OFFICIAL", "SCIENCE", -30.0, -120.0),
+ ("EUROPE", "Valencia", "Márquez to retire from MotoGP", "MotoGP", "OFFICIAL", "SPORT", 39.47, -0.38),
+ ("AFRICA", "Kampala", "Africa's first mRNA Ebola trial", "UVRI", "OFFICIAL", "HEALTH", 0.31, 32.58),
+ ("GLOBAL", "Geneva", "WHO urges faster Ebola trials", "WHO", "OFFICIAL", "HEALTH", 46.2, 6.15),
 ]
+_ro = list(REG); MORE.sort(key=lambda m: _ro.index(m[0]))
 ALL = HERO + TILES
-TOTAL = len(HERO) + len(TILES) + len(MORE)
+TOTAL = len(ALL) + len(MORE)
+FIELDS = sorted({s[2] for s in HERO} | {s[2] for s in TILES} | {s[5] for s in MORE})
+counts = {k: 0 for k in REG}
+for s in ALL + MORE: counts[s[0]] += 1
+NREG = sum(1 for k in counts if counts[k])
 
-img = Image.new("RGB", (W, W), CREAM)
+img = Image.new("RGB", (W, W), BG)
 d = ImageDraw.Draw(img, "RGBA")
 tw = lambda t, f: d.textlength(t, font=f)
+WARN = []
 def wrap(t, f, w):
     out, line = [], ""
     for word in t.split():
@@ -87,159 +105,149 @@ def fit(p, w, h):
     im = Image.open(p).convert("RGB"); r = max(w / im.width, h / im.height)
     im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
     l, t = (im.width - w) // 2, (im.height - h) // 2; return im.crop((l, t, l + w, t + h))
-def tag(t, y, right):
-    f = NB(9.5); w = tw(t, f) + 8
-    d.rectangle((right - w, y, right, y + 12), fill=TAG[t]); d.text((right - w + 4, y + 1), t, font=f, fill="white")
+def tag(t, x, y, size=10, right=True):
+    f = F("sansB", size); w = tw(t, f) + 10; h = size + 5
+    x0 = x - w if right else x
+    d.rounded_rectangle((x0, y, x0 + w, y + h), radius=3, fill=TAG[t]); d.text((x0 + 5, y + 1.5), t, font=f, fill="white")
+    return w
 def badge(x, y, n, col, r):
-    d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline="white", width=max(1, int(r / 6)))
-    f = NB(int(r * 1.25)); s = str(n); d.text((x - tw(s, f) / 2, y - f.size * 0.56), s, font=f, fill="white")
-def label(x, y, w, h, text, size):
-    f = SB(size); t_w = tw(text, f)
-    d.rectangle((x + w - t_w - 12, y + h - size - 9, x + w, y + h), fill=(18, 18, 24, 228))
-    d.text((x + w - t_w - 6, y + h - size - 6), text, font=f, fill="white")
+    d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline="white", width=max(1, int(r / 5)))
+    f = F("sansB", int(r * 1.2)); s = str(n); bb = d.textbbox((0, 0), s, font=f)
+    d.text((x - (bb[2] - bb[0]) / 2 - bb[0], y - (bb[3] - bb[1]) / 2 - bb[1]), s, font=f, fill="white")
+def overlay(x, y, w, h, text, size):
+    f = F("sansX", size); t_w = tw(text, f)
+    d.rectangle((x + w - t_w - 14, y + h - size - 10, x + w, y + h), fill=(15, 15, 22, 230))
+    d.text((x + w - t_w - 7, y + h - size - 7.5), text, font=f, fill="white")
 
-# masthead
-d.rectangle((0, 0, W, 20), fill=NAVY)
-d.text((M, 4), "THE WORLD IN ONE DAY", font=SB(11), fill="white")
-rt = f"{TOTAL} STORIES · 9 REGIONS · ALL FROM FRIDAY 27 NOVEMBER 2026"
-d.text((W - M - tw(rt, SB(11)), 4), rt, font=SB(11), fill="#f2c14e")
-t = "Friday 27 November 2026"; f = HEAD(70)
-d.text(((W - tw(t, f)) / 2, 17), t, font=f, fill=INK)
-deck = "NZ election ends one seat short · US hits a blockade runner off Iran · China stocks soar · Canada upholds Bill 21"
-f = SERIF_I(15.5); d.text(((W - tw(deck, f)) / 2, 95), deck, font=f, fill=RED)
+# ---------------- masthead
+d.rectangle((0, 0, W, 22), fill=NAVY)
+d.text((M, 4), "THE WORLD IN ONE DAY", font=F("sansB", 12), fill="white")
+rt = f"{TOTAL} STORIES · {NREG} REGIONS · {len(FIELDS)} FIELDS · ALL NEWS OF FRIDAY 27 NOVEMBER 2026"
+d.text((W - M - tw(rt, F("sansB", 12)), 4), rt, font=F("sansB", 12), fill=GOLD)
+t = "Friday 27 November 2026"; f = F("serifB", 62)
+bb = d.textbbox((0, 0), t, font=f); d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], 30 - bb[1]), t, font=f, fill=INK)
+deck = "UN warns of hunger in 16 hotspots · Chinese shares soar · NZ coalition a seat short · France in recession"
+f = F("serifSB", 16); d.text(((W - tw(deck, f)) / 2, 100), deck, font=f, fill=RED)
 
 # region chips
-counts = {k: 0 for k in ORDER}
-for s in HERO + TILES + MORE: counts[s[0]] += 1
-chips = [(k, counts[k]) for k in ORDER if counts[k]]
-f = NB(11.5); widths = [tw(f"{k} {n}", f) + 16 for k, n in chips]; tot = sum(widths) + 5 * (len(chips) - 1)
-x = (W - tot) / 2; y = 117
+f = F("sansB", 11.5); chips = [(k, counts[k]) for k in REG if counts[k]]
+widths = [tw(f"{k} {n}", f) + 16 for k, n in chips]; tot = sum(widths) + 5 * (len(chips) - 1)
+x = (W - tot) / 2; y = 124
 for (k, n), w in zip(chips, widths):
-    d.rounded_rectangle((x, y, x + w, y + 16), radius=8, fill=REG[k]); d.text((x + 8, y + 2), f"{k} {n}", font=f, fill="white"); x += w + 5
+    d.rounded_rectangle((x, y, x + w, y + 18), radius=9, fill=REG[k]); d.text((x + 8, y + 2.5), f"{k} {n}", font=f, fill="white"); x += w + 5
 
 # UTC strip
-y = 138
-d.rectangle((M, y, W - M, y + 24), fill=NAVY)
-d.rectangle((M, y, M + 44, y + 24), fill=RED); d.text((M + 9, y + 5), "UTC", font=SB(12), fill="white")
-TL = [("01:00", "NZ final count", "OCEANIA"), ("06:00", "110 of 155 downed", "EUROPE"), ("07:00", "Shanghai +3.7%", "EAST ASIA"),
-      ("10:00", "AFLW three-peat", "OCEANIA"), ("12:44", "IRGC mine claim", "MIDDLE EAST"), ("15:00", "Bill 21 upheld", "N. AMERICA"),
-      ("18:00", "S&P 7,297", "N. AMERICA"), ("19:39", "Ship strike shown", "MIDDLE EAST")]
-x = M + 52; seg = (W - M - x) / len(TL)
-for i, (hh, lab, r) in enumerate(TL):
-    xx = x + i * seg
-    d.ellipse((xx, y + 9, xx + 6, y + 15), fill=REG[r] if r != "EUROPE" else "#7fb2e5")
-    d.text((xx + 10, y + 5), hh, font=NB(12), fill="#f2c14e"); d.text((xx + 12 + tw(hh, NB(12)), y + 5), lab, font=NR(11.5), fill="white")
-    if xx + 12 + tw(hh, NB(12)) + tw(lab, NR(11.5)) > W - M - 2: print("TL OVERFLOW", lab)
+y = 148
+d.rectangle((M, y, W - M, y + 26), fill=NAVY)
+d.text((M + 10, y + 6), "FRIDAY IN UTC", font=F("sansB", 12.5), fill=GOLD)
+TL = [("01:00", "NZ final count"), ("07:00", "Shanghai close"), ("07:45", "France GDP"),
+      ("13:00", "Mine search off"), ("18:00", "Wall St close"), ("23:30", "Adobe tally")]
+x0 = M + 118; seg = (W - M - 8 - x0) / len(TL)
+for i, (hh, lab) in enumerate(TL):
+    xx = x0 + i * seg
+    if i: d.text((xx - 9, y + 5), "·", font=F("sansB", 13), fill="#7b8db0")
+    d.text((xx, y + 6), hh, font=F("sansB", 12.5), fill=GOLD)
+    lx_ = xx + tw(hh, F("sansB", 12.5)) + 5
+    d.text((lx_, y + 6), lab, font=F("sansM", 12.5), fill="white")
+    if lx_ + tw(lab, F("sansM", 12.5)) + 12 > x0 + (i + 1) * seg: WARN.append(("TL", lab))
 
-# hero row
-y0 = 170; gap = 8; NW = 206; cw = (W - 2 * M - NW - 3 * gap) / 3; IH = 118; HB = 404
-for i, (r, place, head, body, tg, la, lo, im, ov) in enumerate(HERO):
+# ---------------- hero row
+y0 = 180; gap = 8; NW = 0; cw = (W - 2 * M - 2 * gap) / 3; IH = 72; HB = 408
+for i, (r, place, field, head, body, why, tg, la, lo, im, ov, src) in enumerate(HERO):
     x = int(M + i * (cw + gap)); w = int(cw)
     d.rectangle((x, y0, x + w, HB), fill=CARD, outline=RULE)
-    img.paste(fit(im, w, IH), (x, y0)); d.rectangle((x, y0, x + w, y0 + 3), fill=REG[r])
-    label(x, y0, w, IH, ov, 14); badge(x + 15, y0 + 17, i + 1, REG[r], 11)
-    yy = y0 + IH + 5
-    d.text((x + 6, yy), f"{place} · {r}", font=NB(11), fill=REG[r]); tag(tg, yy, x + w - 5)
-    yy += 15
-    for l in wrap(head, HEAD(19.5), w - 12)[:2]: d.text((x + 6, yy), l, font=HEAD(19.5), fill=INK); yy += 22
-    for l in wrap(body, SERIF(11.5), w - 12)[:4]: d.text((x + 6, yy), l, font=SERIF(11.5), fill="#333"); yy += 13.2
+    img.paste(fit(im, w, IH), (x, y0)); d.rectangle((x, y0, x + w, y0 + 4), fill=REG[r])
+    overlay(x, y0, w, IH, ov, 14); badge(x + 16, y0 + 18, i + 1, REG[r], 12)
+    yy = y0 + IH + 6
+    d.text((x + 8, yy), f"{place} · {field}", font=F("sansB", 12.5), fill=REG[r]); tag(tg, x + w - 6, yy - 1, size=11)
+    yy += 17; hf = F("serifB", 26)
+    hl = wrap(head, hf, w - 16)
+    if len(hl) > 2: WARN.append(("HERO HEAD", head))
+    for l in hl[:2]: d.text((x + 8, yy), l, font=hf, fill=INK); yy += 29
+    yy += 2; bf = F("sansR", 14.5)
+    bl = wrap(body, bf, w - 16)
+    if len(bl) > 2: WARN.append(("HERO BODY", body))
+    for l in bl[:2]: d.text((x + 8, yy), l, font=bf, fill="#2f2f36"); yy += 18
+    yy += 2
+    d.text((x + 8, yy), "WHY IT MATTERS", font=F("sansB", 12), fill=RED)
+    wx = x + 8 + tw("WHY IT MATTERS ", F("sansB", 12)) + 2
+    d.text((wx, yy - 1), why, font=F("sansSB", 13.5), fill=INK)
+    if wx + tw(why, F("sansSB", 13.5)) > x + w - 8: WARN.append(("WHY", why))
+    d.text((x + 8, HB - 18), src, font=F("sansM", 12), fill=GREY)
 
-# numbers column
-nx = W - M - NW
-d.rectangle((nx, y0, W - M, HB), fill=NAVY)
-d.text((nx + 10, y0 + 7), "THE DAY IN NUMBERS", font=SB(12), fill="#f2c14e")
-NUMS = [("65/130", "NZ coalition seats; 66 needed", "#7fd0e6"), ("+17.6%", "China chip index, record day", "#ff8a7a"),
-        ("7,297.49", "S&P 500 close; best week since 2025", "#c9b6f2"), ("155", "Russian drones fired at Ukraine", "#8fc0ee"),
-("$9.7bn", "US online sales by 6:30pm ET", "#9fe0c4")]
-yy = y0 + 28; step = (HB - yy - 4) / len(NUMS)
-for i, (n, lab, c) in enumerate(NUMS):
-    fN = HEAD(25); bb = d.textbbox((0, 0), "0", font=fN)
-    d.text((nx + 10, yy - bb[1]), n, font=fN, fill=c)
-    d.text((nx + 11, yy + (bb[3] - bb[1]) + 4), lab, font=NR(12), fill="#dfe5ef")
-    if i < len(NUMS) - 1: d.line((nx + 10, yy + step - 5, W - M - 10, yy + step - 5), fill="#2c3b5c")
-    yy += step
-
-# tiles 4 x 3
-y1 = 412; cw4 = (W - 2 * M - 3 * gap) / 4; TH = 74; IW = 98
-for k, (r, place, head, body, tg, la, lo, im, ov) in enumerate(TILES):
-    n = len(HERO) + k + 1; col, row = k % 4, k // 4
-    x = int(M + col * (cw4 + gap)); y = y1 + row * (TH + 7); w = int(cw4)
+# ---------------- tiles 5 x 2
+y1 = 416; cw5 = (W - 2 * M - 4 * gap) / 5; IH2 = 46; TH = 150
+for k, (r, place, field, head, body, tg, la, lo, im, ov, src) in enumerate(TILES):
+    n = len(HERO) + k + 1; col, row = k % 5, k // 5
+    x = int(M + col * (cw5 + gap)); y = y1 + row * (TH + 8); w = int(cw5)
     d.rectangle((x, y, x + w, y + TH), fill=CARD, outline=RULE)
-    img.paste(fit(im, IW, TH), (x, y))
-    f = NB(10.5); t_w = tw(ov, f)
-    d.rectangle((x, y + TH - 15, x + min(IW, t_w + 8), y + TH), fill=(18, 18, 24, 228)); d.text((x + 4, y + TH - 14), ov, font=f, fill="white")
-    badge(x + 11, y + 11, n, REG[r], 9)
-    tx = x + IW + 6; tww = w - IW - 10
-    d.text((tx, y + 2), place, font=NB(10), fill=REG[r]); tag(tg, y + 2, x + w - 3)
-    yy = y + 15; hf = HEAD(14)
-    if len(wrap(head, hf, tww)) > 2: hf = HEAD(13)
-    hl = wrap(head, hf, tww)
-    if len(hl) > 2: print("HEAD OVERFLOW", head)
-    hl = hl[:2]
-    for l in hl: d.text((tx, yy), l, font=hf, fill=INK); yy += 15.5
-    bl = wrap(body, NR(11), tww)
-    if len(bl) > (3 if len(hl) == 1 else 2): print("BODY OVERFLOW", body, len(bl))
-    for l in wrap(body, NR(11), tww)[: (3 if len(hl) == 1 else 2)]: d.text((tx, yy), l, font=NR(11), fill="#3a3a3a"); yy += 11.8
-d.line((M, 649, W - M, 649), fill=INK, width=2)
+    img.paste(fit(im, w, IH2), (x, y)); d.rectangle((x, y, x + w, y + 3), fill=REG[r])
+    overlay(x, y, w, IH2, ov, 12); badge(x + 13, y + 14, n, REG[r], 10)
+    yy = y + IH2 + 5
+    d.text((x + 7, yy), f"{place} · {field}", font=F("sansB", 10.5), fill=REG[r])
+    tg_w = tag(tg, x + w - 5, yy - 1, size=8.5)
+    if tw(f"{place} · {field}", F("sansB", 10.5)) > w - 20 - tg_w: WARN.append(("KICK", place))
+    yy += 15; hf = F("serifB", 17.5)
+    hl = wrap(head, hf, w - 14)
+    if len(hl) > 2: WARN.append(("TILE HEAD", head))
+    for l in hl[:2]: d.text((x + 7, yy), l, font=hf, fill=INK); yy += 20
+    bf = F("sansR", 13); bl = wrap(body, bf, w - 14)
+    if len(bl) > 2: WARN.append(("TILE BODY", body))
+    for l in bl[:2]: d.text((x + 7, yy), l, font=bf, fill="#2f2f36"); yy += 15
+    sf = F("sansM", 10.5); d.text((x + 7, y + TH - 14), src, font=sf, fill=GREY)
 
-# map
-MX, MY, MW, MH = M, 670, 380, 190
-d.text((M, 654), "WHERE IT HAPPENED", font=SB(11.5), fill=INK); d.text((M + 132, 655), "pins = stories 1-15", font=NR(11), fill=GREY)
-d.rectangle((MX, MY, MX + MW, MY + MH), fill="#d9e3ea")
-def proj(la, lo): la = max(-58, min(80, la)); return MX + (lo + 180) / 360 * MW, MY + (80 - la) / 138 * MH
-for ft in json.load(open("land.geojson"))["features"]:
-    g = ft["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-    for p in polys:
-        pts = [proj(la, lo) for lo, la in p[0]]
-        if len(pts) > 2: d.polygon(pts, fill="#cdc3ae", outline="#b3a78f")
-for s in MORE: x, y = proj(s[3], s[4]); d.ellipse((x - 2.5, y - 2.5, x + 2.5, y + 2.5), fill=REG[s[0]], outline="white")
-OFF = {1: (-8, 8), 2: (6, 10), 3: (12, 2), 4: (6, -10), 5: (0, -11), 6: (10, 8), 7: (-12, 4), 8: (-12, -8), 9: (14, -4),
-       10: (-14, -6), 11: (-14, 8), 12: (-6, 12), 13: (8, 12), 14: (2, -12), 15: (8, 8)}
-for n, s in enumerate(ALL, 1):
-    x, y = proj(s[5], s[6]); dx, dy = OFF.get(n, (0, 0))
-    d.line((x, y, x + dx, y + dy), fill=INK); badge(x + dx, y + dy, n, REG[s[0]], 6.5)
-d.text((MX + 4, MY + MH - 13), "Natural Earth outline · positions approximate", font=NR(9.5), fill=GREY)
-
-# list
-LX = MX + MW + 14
-d.text((LX, 654), f"ALSO ON FRIDAY 27 NOVEMBER · {len(MORE)} MORE", font=SB(11.5), fill=INK)
-colw = (W - M - LX - 12) / 2; per = (len(MORE) + 1) // 2
-for i, (r, place, txt, la, lo) in enumerate(MORE):
-    c, rr = i // per, i % per; x = LX + c * (colw + 12); y = 671 + rr * 15
+# ---------------- list + map
+yL = y1 + 2 * TH + 8 + 8
+d.line((M, yL, W - M, yL), fill=INK, width=2)
+d.text((M, yL + 6), f"ALSO ON FRIDAY 27 NOVEMBER: {len(MORE)} MORE STORIES", font=F("sansB", 13.5), fill=INK)
+colw = (W - 2 * M - 2 * 14) / 3; per = (len(MORE) + 2) // 3; LH = 18
+for i, (r, place, txt, src, tg, field, la, lo) in enumerate(MORE):
+    c, rr = i // per, i % per; x = M + c * (colw + 14); y = yL + 26 + rr * LH
     n = str(len(ALL) + i + 1)
-    d.rectangle((x, y + 2, x + 3, y + 13), fill=REG[r]); d.text((x + 6, y), n, font=NB(11.5), fill=GREY)
-    px = x + 22; d.text((px, y), place, font=NB(11.5), fill=REG[r]); px += tw(place + " ", NB(11.5)) + 2
-    t_ = txt; room = colw - (px - x)
-    f = NR(11.5)
-    if tw(t_, f) > room: f = NR(10.5)
-    while tw(t_, f) > room: t_ = t_[:-2].rstrip() + "…"
-    d.text((px, y + (0 if f.size == 11.5 else 1)), t_, font=f, fill=INK)
+    d.rounded_rectangle((x, y + 1, x + 21, y + 16), radius=3, fill=REG[r])
+    fn = F("sansB", 10.5); d.text((x + 10.5 - tw(n, fn) / 2, y + 2.5), n, font=fn, fill="white")
+    px = x + 26; fp = N(True, 17); d.text((px, y), place, font=fp, fill=INK); px += tw(place, fp) + 6
+    ft = N(False, 17); room = x + colw - px
+    t_ = txt; mk = 46 if tg == "CLAIM" else 0
+    if tw(t_, ft) + mk > room: WARN.append(("LIST", txt, int(tw(t_, ft) + mk - room)))
+    d.text((px, y), t_, font=ft, fill="#24242a")
+    if tg == "CLAIM": tag("CLAIM", x + colw, y + 1, size=9.5)
+yS = yL + 26 + per * LH + 2
+MY = yS; MH = 0
 
-# date check
-y = 866
-d.rectangle((M, y, W - M, y + 56), fill="#fbf3ea", outline=RED, width=2)
-d.rectangle((M, y, M + 70, y + 56), fill=RED)
-d.text((M + 14, y + 10), "DATE", font=SB(14), fill="white"); d.text((M + 8, y + 29), "CHECK", font=SB(14), fill="white")
-d.text((M + 80, y + 5), f"All {TOTAL} stories happened or were first reported on Friday 27 November 2026 (any time zone).", font=NB(12.5), fill=INK)
-d.text((M + 80, y + 22), "Left out, because they broke earlier:", font=NB(12), fill=RED)
-lo = "Kuwait drone strike kills two Italians (26 Nov) · Kim's nuclear-site tour (26 Nov) · Ibiza tanker capsizes (26 Nov)"
-lo2 = "Coalition hits 50 Houthi targets (26 Nov) · Poundland collapses (25 Nov) · Chile fire verdict (24 Nov)"
-d.text((M + 80 + tw("Left out, because they broke earlier:  ", NB(12)), y + 22), lo, font=NR(12), fill=INK)
-d.text((M + 80, y + 38), lo2, font=NR(12), fill=INK)
+# ---------------- date check
+y = yS + 4
+h = 52
+d.rounded_rectangle((M, y, W - M, y + h), radius=4, fill="#fbf1ec", outline=RED, width=2)
+d.rectangle((M, y, M + 78, y + h), fill=RED)
+d.text((M + 14, y + 13), "DATE", font=F("sansX", 15), fill="white"); d.text((M + 8, y + 31), "CHECK", font=F("sansX", 15), fill="white")
+lx = M + 88; fb = F("sansB", 12); fr = F("sansR", 12)
+def dline(yy, label, items, col=RED):
+    x = lx; d.text((x, yy), label, font=fb, fill=col); x += tw(label, fb) + 6
+    for j, (a, b) in enumerate(items):
+        if j: d.text((x, yy), "·", font=fb, fill=GREY); x += 9
+        d.text((x, yy), a, font=fr, fill=INK); x += tw(a, fr) + 4
+        d.text((x, yy), b, font=fb, fill=RED if col == RED else col); x += tw(b, fb) + 6
+    if x > W - M - 6: WARN.append(("DATE", label, x))
+dline(y + 3, "Every story is dated Fri 27 Nov at source.", [("Background: Java mine flooded", "Mon 23"), ("DWP took sites down", "late Thu 26")], "#1f5f99")
+dline(y + 19, "Left out, earlier day:", [("US strike on Iran blockade runner", "Thu 26"), ("Kuwait drone strike", "Thu 26"), ("Zelenskyy BBC interview", "Thu 26")])
+dline(y + 35, "Left out, not yet:", [("Spain's general election", "Sun 29"), ("Serbia's presidential vote", "Sun 27 Dec"), ("Estonia border shut", "Tue 1 Dec")], "#7a6526")
 
-# footer
-d.rectangle((0, 928, W, W), fill=NAVY)
-x = M; y = 935
-d.text((x, y), "HOW SURE:", font=NB(11.5), fill="#f2c14e"); x += tw("HOW SURE:  ", NB(11.5))
-for k, desc in [("OFFICIAL", "government, court, agency or official data"), ("CONFIRMED", "two or more outlets"), ("REPORTED", "one named source"), ("CLAIM", "one side's account, unverified")]:
-    w_ = tw(k, NB(9.5)) + 8; d.rectangle((x, y + 1, x + w_, y + 13), fill=TAG[k]); d.text((x + 4, y + 2), k, font=NB(9.5), fill="white")
-    x += w_ + 4; d.text((x, y), desc, font=NR(11.5), fill="#dfe5ef"); x += tw(desc, NR(11.5)) + 12
-src = "Sources: Reuters · AP · AFP · BBC · Xinhua · CNBC · Al Jazeera · Anadolu · Yonhap · Kyodo · CENTCOM · Elections NZ · Supreme Court of Canada · Ukraine Air Force · AFL"
-d.text((M, 953), src, font=NR(11.5), fill="#dfe5ef")
-d.text((M, 972), "THE WORLD IN ONE DAY", font=SB(19), fill="white")
-d.text((M + 240, 976), "Friday 27 November 2026 · scenes are drawn illustrations, not photographs", font=SERIF_I(13.5), fill="#c9d3e3")
-d.text((M, 998), "Figures as reported on 27 Nov 2026; markets at close, local time.", font=NR(11), fill="#9fb0c8")
+# ---------------- footer
+yF = y + h + 6
+d.rectangle((0, yF, W, W), fill=NAVY)
+x = M; yy = yF + 6
+d.text((x, yy), "HOW SURE:", font=F("sansB", 11.5), fill=GOLD); x += tw("HOW SURE: ", F("sansB", 11.5)) + 4
+for k, desc in [("OFFICIAL", "the authority's own record"), ("CONFIRMED", "2+ independent outlets"), ("REPORTED", "one named outlet"), ("CLAIM", "one side's account, unverified")]:
+    w_ = tag(k, x, yy - 1, size=9.5, right=False); x += w_ + 5
+    d.text((x, yy), desc, font=F("sansM", 11.5), fill="#dfe5ef"); x += tw(desc, F("sansM", 11.5)) + 14
+yy += 17
+src = "Sources, 27 Nov 2026: Reuters · AP · AFP · BBC · Xinhua · CNBC · Al Jazeera · INSEE · GOV.UK · Basarnas · ISU · FAO-WFP · Ukrainian Air Force.   Drawn scenes, not photos."
+d.text((M, yy), src, font=F("sansR", 11), fill="#c9d3e6")
+if tw(src, F("sansR", 11)) > W - 2 * M: WARN.append(("SRC",))
+if yy + 14 > W: WARN.append(("FOOTER OVERFLOW", yy))
 
-img.save("entry_full.png")
-img.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save("entry.png", optimize=True)
-print(TOTAL, os.path.getsize("entry.png"))
+out = sys.argv[1] if len(sys.argv) > 1 else "entry.png"
+img.save(out, optimize=True)
+print("TOTAL", TOTAL, "REGIONS", NREG, "FIELDS", len(FIELDS), FIELDS, "bytes", os.path.getsize(out), "footer_y", yF)
+for w_ in WARN: print("WARN", w_)

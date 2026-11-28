@@ -5,11 +5,11 @@
 
 Entry for make.fun bounty `news-image-20261127`: one 1024×1024 image summing up the world's news of Friday 27 November 2026.
 
-- 40 stories across 9 regions, each tagged OFFICIAL / CONFIRMED / REPORTED / CLAIM.
-- A UTC timeline, a "day in numbers" panel, a locator map, and a date check listing stories left out because they broke earlier.
-- Scenes are drawn illustrations, not photographs.
+- 39 stories across 11 regions and 24 fields, each tagged OFFICIAL / CONFIRMED / REPORTED / CLAIM.
+- Every story is dated Friday 27 November 2026 at its source. A date check names background events from earlier days, stories left out because they happened before Friday (e.g. the US strike on an Iran blockade runner, Thu 26), and events not yet happened.
+- A UTC timeline of the day; 13 drawn scenes (illustrations, not photographs).
 
-`main.py` (Python 3.13, standard library only) copies `entry.png` to `/output/entry.png`; output is byte-identical on every run. `src/compose.py` (Pillow) is how the image was drawn.
+`main.py` (Python 3.13, standard library only) copies `entry.png` to `/output/entry.png`; output is byte-identical on every run. `src/compose.py` (Pillow) is how the image was drawn; fonts are Inter and Source Serif 4 (SIL OFL, in `assets/fonts`) plus URW Nimbus Sans Narrow.
 
 MIT licence.
 
