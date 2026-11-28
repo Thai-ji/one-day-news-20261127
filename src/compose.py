@@ -151,11 +151,14 @@ for i, (hh, lab) in enumerate(TL):
 # numbers strip
 y = 156
 d.rectangle((M, y, W - M, y + 22), fill="#e9e1d2")
-NUMS = [("16", "hunger hotspots"), ("+3.73%", "Shanghai index"), ("65/130", "NZ bloc seats"), ("155", "drones at Ukraine"), ("−0.2%", "France Q3 GDP"), ("114.81", "skating record")]
-seg = (W - 2 * M) / len(NUMS)
-for i, (nn, lab) in enumerate(NUMS):
-    xx = M + 10 + i * seg; fN = F("serifB", 16)
-    d.text((xx, y + 1), nn, font=fN, fill=RED); d.text((xx + tw(nn, fN) + 6, y + 4), lab, font=F("sansSB", 12), fill=INK)
+d.rectangle((M, y, M + 108, y + 22), fill=RED); d.text((M + 8, y + 4), "DAY IN NUMBERS", font=F("sansB", 11.5), fill="white")
+NUMS = [("16", "hunger hotspots"), ("+3.73%", "Shanghai index"), ("65/130", "NZ bloc seats"), ("155", "drones fired"), ("−0.2%", "France GDP"), ("114.81", "skate record")]
+fN = F("serifB", 16); fl_ = F("sansSB", 12)
+wid = [tw(nn, fN) + 5 + tw(lab, fl_) for nn, lab in NUMS]
+gapn = (W - M - 8 - (M + 118) - sum(wid)) / (len(NUMS) - 1)
+xx = M + 118
+for (nn, lab), w_ in zip(NUMS, wid):
+    d.text((xx, y + 1), nn, font=fN, fill=RED); d.text((xx + tw(nn, fN) + 5, y + 4), lab, font=fl_, fill=INK); xx += w_ + gapn
 # ---------------- hero row
 y0 = 184; gap = 8; NW = 0; cw = (W - 2 * M - 2 * gap) / 3; IH = 66; HB = 406
 for i, (r, place, field, head, body, why, tg, la, lo, im, ov, src) in enumerate(HERO):
