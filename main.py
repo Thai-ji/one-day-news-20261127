@@ -1,24 +1,26 @@
-"""Emit this competition's world-news front page as /output/entry.png.
-
-entry.png (the 27 November 2026 world-news summary image, 1024x1024) is kept
-byte-for-byte inside this repository. The grading sandbox has no network, so
-the entrypoint simply copies the stored PNG into the writable output
-directory; the produced bytes are identical on every run.
-"""
+"""Verify entry.png beside this file, then copy it into the output directory."""
+import hashlib
 import os
 import shutil
-
-# Resolve entry.png relative to this file, not the process working directory:
-# the grader runs from a directory other than the repo root.
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-
+import struct
+import sys
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
+OUT = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output", "entry.png")
+PNG = b"\x89PNG\r\n\x1a\n"
 
 def main():
-    os.makedirs(OUT_DIR, exist_ok=True)
-    shutil.copyfile(SRC, os.path.join(OUT_DIR, "entry.png"))
-
+    if not os.path.isfile(SRC):
+        print("missing entry.png", file=sys.stderr)
+        return 1
+    blob = open(SRC, "rb").read()
+    if len(blob) > 1048576 or not blob.startswith(PNG):
+        print("entry.png must be a PNG under 1 MiB", file=sys.stderr)
+        return 1
+    width, height = struct.unpack(">II", blob[16:24])
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    shutil.copyfile(SRC, OUT)
+    print(f"{width}x{height} {len(blob)} bytes sha256={hashlib.sha256(blob).hexdigest()}")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
