@@ -30,25 +30,26 @@ TAG = {"OFFICIAL": "#1f5f99", "CONFIRMED": "#2e7d4f", "REPORTED": "#7a6526", "CL
 HERO = [
  ("GLOBAL", "ROME", "HUNGER", "UN: hunger to worsen in 16 hotspots",
   "FAO and WFP see a risk of famine in parts of Sudan and South Sudan.",
-  "list was 13 in June", "OFFICIAL", 41.9, 12.5, "t_hunger.png", "16 HOTSPOTS", "FAO · WFP · Reuters"),
+  "list was 13 in June", "OFFICIAL", 41.9, 12.5, "f_hunger.png", "16 HOTSPOTS", "FAO · WFP · Reuters"),
  ("EAST ASIA", "SHANGHAI", "MARKETS", "Chinese shares soar on a state pledge",
   "Shanghai Composite +3.73% to 3,606.49; the chip-stock index leaps 17.6%.",
-  "state funds to buy", "CONFIRMED", 31.2, 121.5, "h_china.png", "+3.73% IN A DAY", "Xinhua · Reuters · CNBC"),
+  "state funds to buy", "CONFIRMED", 31.2, 121.5, "f_china.png", "+3.73% IN A DAY", "Xinhua · Reuters · CNBC"),
  ("OCEANIA", "WELLINGTON", "ELECTION", "Final count leaves NZ coalition a seat short",
   "National, ACT and NZ First hold 65 of 130 seats; 66 are needed.",
-  "bloc lacks a majority", "OFFICIAL", -41.3, 174.8, "h_nz.png", "65 OF 130 SEATS", "Electoral Commission · RNZ"),
+  "bloc lacks a majority", "OFFICIAL", -41.3, 174.8, "f_nz.png", "65 OF 130 SEATS", "Electoral Commission · RNZ"),
 ]
+KEY = ["45 of 155 not shot down", "2nd fall in a row: recession", "Pension, UC portals down", "60 others acquitted", "Ruling: 2026 SCC 41", "Half-day after Thanksgiving", "27 trapped; search over", "18-point lead after day 1", "Hamas: its target survived", "ver.di: 11 German sites"]
 TILES = [
- ("UKRAINE WAR", "KYIV", "WAR", "Russia fires 155 drones at Ukraine", "Air force: 110 downed, but hits landed at 27 sites.", "OFFICIAL", 50.45, 30.5, "t_drones.png", "155 DRONES", "Ukrainian Air Force"),
- ("EUROPE", "PARIS", "ECONOMY", "France slides into technical recession", "INSEE revises Q3 GDP down to −0.2%.", "OFFICIAL", 48.86, 2.35, "t_france.png", "Q3 −0.2%", "INSEE · Reuters"),
- ("EUROPE", "LONDON", "CYBER", "UK benefit sites shut by cyber incident", "Pension and benefit sites down; payments still go out.", "OFFICIAL", 51.5, -0.12, "t_dwp.png", "OFFLINE", "GOV.UK · BBC"),
- ("AFRICA", "MOMBASA", "JUSTICE", "Kenyan cult leader guilty over 123 deaths", "Paul Mackenzie and 29 others convicted.", "OFFICIAL", -4.05, 39.67, "t_kenya.png", "GUILTY", "BBC · Reuters"),
- ("N. AMERICA", "OTTAWA", "LAW", "Canada's top court largely upholds Bill 21", "Quebec's ban on religious symbols at work stays.", "OFFICIAL", 45.4, -75.7, "t_bill21.png", "UPHELD", "Supreme Court · CBC"),
- ("N. AMERICA", "NYC", "MARKETS", "Wall St ends its best week since April 2025", "S&P 500 +1.6% to 7,297.49; +5.6% on the week.", "CONFIRMED", 40.7, -74.0, "t_wallst.png", "+5.6% WEEK", "AP · CNBC"),
- ("SE ASIA", "WEST JAVA", "DISASTER", "Indonesia ends search for 14 trapped miners", "Shafts too unstable, rescuers say; 13 miners found dead.", "OFFICIAL", -6.65, 106.55, "t_bogor.png", "14 MISSING", "Basarnas · AFP"),
- ("EAST ASIA", "TOKYO", "SPORT", "Malinin skates to a world record", "NHK Trophy short program beats Chen's 113.97.", "OFFICIAL", 35.65, 139.55, "t_malinin.png", "114.81", "ISU · AP"),
- ("MIDDLE EAST", "GAZA", "CONFLICT", "Israeli strikes kill at least 7 in Gaza", "Civil defence count; WAFA says 8 killed.", "REPORTED", 31.5, 34.45, "t_gaza.png", "7+ KILLED", "AFP · Al Jazeera"),
- ("GLOBAL", "GLOBAL", "LABOUR", "Amazon workers strike on Black Friday", "Walkouts in Germany; rallies in 23 Indian cities.", "CONFIRMED", 51.3, 12.4, "t_amazon.png", "STRIKE", "ver.di · UNI · Anadolu"),
+ ("UKRAINE WAR", "KYIV", "WAR", "Russia fires 155 drones at Ukraine", "Air force: 110 downed, but hits landed at 27 sites.", "OFFICIAL", 50.45, 30.5, "f_drones.png", "155 DRONES", "Ukrainian Air Force"),
+ ("EUROPE", "PARIS", "ECONOMY", "France slides into technical recession", "INSEE revises Q3 GDP down to −0.2%.", "OFFICIAL", 48.86, 2.35, "f_france.png", "Q3 −0.2%", "INSEE · Reuters"),
+ ("EUROPE", "LONDON", "CYBER", "UK benefit sites shut by cyber incident", "Pension and benefit sites down; payments still go out.", "OFFICIAL", 51.5, -0.12, "f_dwp.png", "OFFLINE", "GOV.UK · BBC"),
+ ("AFRICA", "MOMBASA", "JUSTICE", "Kenyan cult leader guilty over 123 deaths", "Paul Mackenzie and 29 others convicted.", "OFFICIAL", -4.05, 39.67, "f_kenya.png", "GUILTY", "BBC · Reuters"),
+ ("N. AMERICA", "OTTAWA", "LAW", "Canada's top court largely upholds Bill 21", "Quebec's ban on religious symbols at work stays.", "OFFICIAL", 45.4, -75.7, "f_bill21.png", "UPHELD", "Supreme Court · CBC"),
+ ("N. AMERICA", "NYC", "MARKETS", "Wall St ends its best week since April 2025", "S&P 500 +1.6% to 7,297.49; +5.6% on the week.", "CONFIRMED", 40.7, -74.0, "f_wallst.png", "+5.6% WEEK", "AP · CNBC"),
+ ("SE ASIA", "WEST JAVA", "DISASTER", "Indonesia ends search for 14 trapped miners", "Shafts too unstable, rescuers say; 13 miners found dead.", "OFFICIAL", -6.65, 106.55, "f_bogor.png", "14 MISSING", "Basarnas · AFP"),
+ ("EAST ASIA", "TOKYO", "SPORT", "Malinin skates to a world record", "NHK Trophy short program beats Chen's 113.97.", "OFFICIAL", 35.65, 139.55, "f_malinin.png", "114.81", "ISU · AP"),
+ ("MIDDLE EAST", "GAZA", "CONFLICT", "Israeli strikes kill at least 7 in Gaza", "Civil defence count; WAFA says 8 killed.", "REPORTED", 31.5, 34.45, "f_gaza.png", "7+ KILLED", "AFP · Al Jazeera"),
+ ("GLOBAL", "GLOBAL", "LABOUR", "Amazon workers strike on Black Friday", "Walkouts in Germany; rallies in 23 Indian cities.", "CONFIRMED", 51.3, 12.4, "f_amazon.png", "STRIKE", "ver.di · UNI · Anadolu"),
 ]
 # (region, place, text, source, tag, field, lat, lon)
 MORE = [
@@ -160,7 +161,7 @@ xx = M + 118
 for (nn, lab), w_ in zip(NUMS, wid):
     d.text((xx, y + 1), nn, font=fN, fill=RED); d.text((xx + tw(nn, fN) + 5, y + 4), lab, font=fl_, fill=INK); xx += w_ + gapn
 # ---------------- hero row
-y0 = 184; gap = 8; NW = 0; cw = (W - 2 * M - 2 * gap) / 3; IH = 66; HB = 406
+y0 = 184; gap = 8; NW = 0; cw = (W - 2 * M - 2 * gap) / 3; IH = 60; HB = 400
 for i, (r, place, field, head, body, why, tg, la, lo, im, ov, src) in enumerate(HERO):
     x = int(M + i * (cw + gap)); w = int(cw)
     d.rectangle((x, y0, x + w, HB), fill=CARD, outline=RULE)
@@ -184,7 +185,7 @@ for i, (r, place, field, head, body, why, tg, la, lo, im, ov, src) in enumerate(
     d.text((x + 8, HB - 18), src, font=F("sansM", 12), fill=GREY)
 
 # ---------------- tiles 5 x 2
-y1 = 414; cw5 = (W - 2 * M - 4 * gap) / 5; IH2 = 56; TH = 163
+y1 = 408; cw5 = (W - 2 * M - 4 * gap) / 5; IH2 = 48; TH = 168
 for k, (r, place, field, head, body, tg, la, lo, im, ov, src) in enumerate(TILES):
     n = len(HERO) + k + 1; col, row = k % 5, k // 5
     x = int(M + col * (cw5 + gap)); y = y1 + row * (TH + 8); w = int(cw5)
@@ -202,6 +203,9 @@ for k, (r, place, field, head, body, tg, la, lo, im, ov, src) in enumerate(TILES
     bf = F("sansR", 13); bl = wrap(body, bf, w - 14)
     if len(bl) > 2: WARN.append(("TILE BODY", body))
     for l in bl[:2]: d.text((x + 7, yy), l, font=bf, fill="#2f2f36"); yy += 15
+    kf = F("sansB", 11); kl = "KEY "; d.text((x + 7, y + TH - 30), kl, font=kf, fill=RED)
+    kt = KEY[k]; kx = x + 7 + tw(kl, kf) + 1; ktf = F("sansSB", 11.5); d.text((kx, y + TH - 31), kt, font=ktf, fill=INK)
+    if kx + tw(kt, ktf) > x + w - 5: WARN.append(("KEY", kt))
     sf = F("sansM", 10.5); d.text((x + 7, y + TH - 14), src, font=sf, fill=GREY)
 
 # ---------------- list + map
@@ -209,7 +213,7 @@ yL = y1 + 2 * TH + 8 + 8
 d.line((M, yL, W - M, yL), fill=INK, width=2)
 d.text((M, yL + 6), f"ALSO ON FRIDAY 27 NOVEMBER: {len(MORE)} MORE STORIES, EACH WITH ITS SOURCE STATUS", font=F("sansB", 13), fill=INK)
 MW = 214; MX = W - M - MW
-colw = (MX - 12 - M - 2 * 10) / 3; per = (len(MORE) + 2) // 3; LH = 15.7
+colw = (MX - 12 - M - 2 * 10) / 3; per = (len(MORE) + 2) // 3; LH = 15.2
 TL1 = {"OFFICIAL": "O", "CONFIRMED": "C", "REPORTED": "R", "CLAIM": "!"}
 for i, (r, place, txt, src, tg, field, la, lo) in enumerate(MORE):
     c, rr = i // per, i % per; x = M + c * (colw + 10); y = yL + 26 + rr * LH
